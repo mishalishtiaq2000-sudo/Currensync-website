@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Currencies Database</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a3a8f 0%, #2c5aa0 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 32px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: #ffd166;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(26, 58, 143, 0.9), rgba(44, 90, 160, 0.9)), url('https://images.unsplash.com/photo-1580519542036-c47de6196ba5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 50px;
+            border: none;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-box button {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background: #1a3a8f;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .search-box button:hover {
+            background: #ffd166;
+            color: #333;
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            color: #1a3a8f;
+            font-size: 32px;
+        }
+
+        .currencies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .currency-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .currency-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .currency-flag {
+            height: 120px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .currency-info {
+            padding: 20px;
+        }
+
+        .currency-name {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #1a3a8f;
+        }
+
+        .currency-code {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .currency-details {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .detail-item {
+            text-align: center;
+        }
+
+        .detail-label {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .features {
+            background: white;
+            padding: 60px 0;
+            margin: 50px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            color: #1a3a8f;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: #1a3a8f;
+        }
+
+        .feature-card p {
+            color: #666;
+        }
+
+        /* About Page Styles */
+        .about-section {
+            background: white;
+            padding: 60px 0;
+            margin: 50px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            color: #1a3a8f;
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border-left: 4px solid #1a3a8f;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1a3a8f;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .mission-section {
+            padding: 60px 0;
+            background: #f8f9fa;
+        }
+
+        .mission-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .mission-text h2 {
+            color: #1a3a8f;
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+
+        .mission-text p {
+            margin-bottom: 20px;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        /* All Currencies Page Styles */
+        .page-title {
+            text-align: center;
+            margin: 40px 0 30px;
+            color: #1a3a8f;
+            font-size: 36px;
+        }
+
+        .currencies-table-container, .countries-table-container {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 50px;
+        }
+
+        .currencies-table, .countries-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .currencies-table th, .countries-table th {
+            background: #1a3a8f;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .currencies-table tr:nth-child(even), .countries-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .currencies-table tr:hover, .countries-table tr:hover {
+            background: #e9ecef;
+        }
+
+        .currencies-table td, .countries-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .country-flag {
+            width: 30px;
+            height: 20px;
+            object-fit: cover;
+            border-radius: 2px;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .pagination button {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 10px 15px;
+            margin: 0 5px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .pagination button:hover {
+            background: #1a3a8f;
+            color: white;
+        }
+
+        .pagination button.active {
+            background: #1a3a8f;
+            color: white;
+            border-color: #1a3a8f;
+        }
+
+        .pagination button:disabled {
+            background: #f0f0f0;
+            color: #aaa;
+            cursor: not-allowed;
+        }
+
+        /* Countries Grid Styles */
+        .countries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .country-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .country-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .country-flag-large {
+            height: 160px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .country-info {
+            padding: 20px;
+        }
+
+        .country-name {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #1a3a8f;
+        }
+
+        .country-details {
+            margin-top: 15px;
+        }
+
+        .country-detail {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .detail-label {
+            color: #666;
+        }
+
+        .detail-value {
+            font-weight: 600;
+            color: #333;
+        }
+
+        footer {
+            background: #1a3a8f;
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: #ffd166;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        /* Page Navigation */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .about-content, .mission-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .currencies-table, .countries-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-globe-americas"></i>
+                    WorldCurrencies
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="currencies">Currencies</a></li>
+                        <li><a href="#" class="nav-link" data-page="countries">Countries</a></li>
+                        <li><a href="#" class="nav-link" data-page="about">About</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page active">
+        <section class="hero">
+            <div class="container">
+                <h1>World Currencies Database</h1>
+                <p>Explore detailed information about currencies from around the world. Find currency codes, symbols, and exchange rates for over 150 countries.</p>
+                <div class="search-box">
+                    <input type="text" placeholder="Search for a currency or country...">
+                    <button><i class="fas fa-search"></i> Search</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="container">
+            <h2 class="section-title">Popular Currencies</h2>
+            <div class="currencies-grid">
+                <!-- Currency Card 1 -->
+                <div class="currency-card">
+                    <div class="currency-flag" style="background-image: url('https://flagcdn.com/w320/us.png')"></div>
+                    <div class="currency-info">
+                        <h3 class="currency-name">United States Dollar</h3>
+                        <p class="currency-code">USD - $</p>
+                        <p>Official currency of the United States and several other countries.</p>
+                        <div class="currency-details">
+                            <div class="detail-item">
+                                <div class="detail-label">Code</div>
+                                <div class="detail-value">USD</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Symbol</div>
+                                <div class="detail-value">$</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Rate</div>
+                                <div class="detail-value">1.00</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Currency Card 2 -->
+                <div class="currency-card">
+                    <div class="currency-flag" style="background-image: url('https://flagcdn.com/w320/eu.png')"></div>
+                    <div class="currency-info">
+                        <h3 class="currency-name">Euro</h3>
+                        <p class="currency-code">EUR - €</p>
+                        <p>Official currency of the Eurozone, used by 19 of the 27 EU member states.</p>
+                        <div class="currency-details">
+                            <div class="detail-item">
+                                <div class="detail-label">Code</div>
+                                <div class="detail-value">EUR</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Symbol</div>
+                                <div class="detail-value">€</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Rate</div>
+                                <div class="detail-value">0.92</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Currency Card 3 -->
+                <div class="currency-card">
+                    <div class="currency-flag" style="background-image: url('https://flagcdn.com/w320/gb.png')"></div>
+                    <div class="currency-info">
+                        <h3 class="currency-name">British Pound</h3>
+                        <p class="currency-code">GBP - £</p>
+                        <p>Official currency of the United Kingdom and its territories.</p>
+                        <div class="currency-details">
+                            <div class="detail-item">
+                                <div class="detail-label">Code</div>
+                                <div class="detail-value">GBP</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Symbol</div>
+                                <div class="detail-value">£</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Rate</div>
+                                <div class="detail-value">0.79</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Currency Card 4 -->
+                <div class="currency-card">
+                    <div class="currency-flag" style="background-image: url('https://flagcdn.com/w320/jp.png')"></div>
+                    <div class="currency-info">
+                        <h3 class="currency-name">Japanese Yen</h3>
+                        <p class="currency-code">JPY - ¥</p>
+                        <p>Official currency of Japan, the third most traded currency in the world.</p>
+                        <div class="currency-details">
+                            <div class="detail-item">
+                                <div class="detail-label">Code</div>
+                                <div class="detail-value">JPY</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Symbol</div>
+                                <div class="detail-value">¥</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Rate</div>
+                                <div class="detail-value">149.32</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Currency Card 5 -->
+                <div class="currency-card">
+                    <div class="currency-flag" style="background-image: url('https://flagcdn.com/w320/ca.png')"></div>
+                    <div class="currency-info">
+                        <h3 class="currency-name">Canadian Dollar</h3>
+                        <p class="currency-code">CAD - C$</p>
+                        <p>Official currency of Canada, often called the "loonie".</p>
+                        <div class="currency-details">
+                            <div class="detail-item">
+                                <div class="detail-label">Code</div>
+                                <div class="detail-value">CAD</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Symbol</div>
+                                <div class="detail-value">C$</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Rate</div>
+                                <div class="detail-value">1.36</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Currency Card 6 -->
+                <div class="currency-card">
+                    <div class="currency-flag" style="background-image: url('https://flagcdn.com/w320/au.png')"></div>
+                    <div class="currency-info">
+                        <h3 class="currency-name">Australian Dollar</h3>
+                        <p class="currency-code">AUD - A$</p>
+                        <p>Official currency of Australia and several Pacific island nations.</p>
+                        <div class="currency-details">
+                            <div class="detail-item">
+                                <div class="detail-label">Code</div>
+                                <div class="detail-value">AUD</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Symbol</div>
+                                <div class="detail-value">A$</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Rate</div>
+                                <div class="detail-value">1.54</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <h2 class="section-title">Website Features</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-search-dollar"></i>
+                        </div>
+                        <h3>Currency Search</h3>
+                        <p>Quickly find any world currency by name, code, or country with our powerful search tool.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <h3>Live Exchange Rates</h3>
+                        <p>Get up-to-date exchange rates for all major currencies with our real-time data.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <h3>Currency Converter</h3>
+                        <p>Convert any amount between different currencies with our easy-to-use calculator.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-info-circle"></i>
+                        </div>
+                        <h3>Detailed Information</h3>
+                        <p>Learn about each currency's history, symbols, and the countries where it's used.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- All Currencies Page -->
+    <div id="currencies-page" class="page">
+        <section class="container">
+            <h1 class="page-title">All World Currencies</h1>
+            
+            <div class="search-box">
+                <input type="text" id="currency-search" placeholder="Search for a currency or country...">
+                <button><i class="fas fa-search"></i> Search</button>
+            </div>
+            
+            <div class="currencies-table-container">
+                <table class="currencies-table">
+                    <thead>
+                        <tr>
+                            <th>Country</th>
+                            <th>Currency</th>
+                            <th>Code</th>
+                            <th>Symbol</th>
+                            <th>USD Rate</th>
+                        </tr>
+                    </thead>
+                    <tbody id="currencies-table-body">
+                        <!-- Currencies will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="pagination" id="currencies-pagination">
+                <button id="prev-page-currencies"><i class="fas fa-chevron-left"></i> Previous</button>
+                <button class="page-btn active" data-page="1">1</button>
+                <button class="page-btn" data-page="2">2</button>
+                <button class="page-btn" data-page="3">3</button>
+                <button id="next-page-currencies">Next <i class="fas fa-chevron-right"></i></button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Countries Page -->
+    <div id="countries-page" class="page">
+        <section class="container">
+            <h1 class="page-title">Countries of the World</h1>
+            
+            <div class="search-box">
+                <input type="text" id="country-search" placeholder="Search for a country...">
+                <button><i class="fas fa-search"></i> Search</button>
+            </div>
+            
+            <div class="countries-grid" id="countries-grid">
+                <!-- Countries will be populated by JavaScript -->
+            </div>
+            
+            <div class="pagination" id="countries-pagination">
+                <button id="prev-page-countries"><i class="fas fa-chevron-left"></i> Previous</button>
+                <button class="page-btn active" data-page="1">1</button>
+                <button class="page-btn" data-page="2">2</button>
+                <button id="next-page-countries">Next <i class="fas fa-chevron-right"></i></button>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="about-page" class="page">
+        <section class="about-section">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>About World Currencies Database</h2>
+                        <p>Welcome to the World Currencies Database, your comprehensive resource for global currency information. Our mission is to provide accurate, up-to-date information about currencies from around the world in an accessible and user-friendly format.</p>
+                        <p>Founded in 2023, our database has grown to include detailed information on over 150 currencies, including their codes, symbols, exchange rates, and the countries where they are used. We strive to be the most reliable source for currency information for travelers, businesses, students, and financial professionals.</p>
+                        <p>Our team of researchers and data analysts works diligently to ensure that all information is current and accurate, with regular updates to reflect changes in the global financial landscape.</p>
+                        
+                        <div class="about-stats">
+                            <div class="stat-card">
+                                <div class="stat-number">150+</div>
+                                <div class="stat-label">Currencies</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">200+</div>
+                                <div class="stat-label">Countries</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">10K+</div>
+                                <div class="stat-label">Monthly Visitors</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">99.8%</div>
+                                <div class="stat-label">Accuracy Rate</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-image">
+                        <div style="background: #e9ecef; height: 400px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #1a3a8f; font-size: 100px;">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mission-section">
+            <div class="container">
+                <div class="mission-content">
+                    <div class="mission-image">
+                        <div style="background: #e9ecef; height: 400px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #1a3a8f; font-size: 100px;">
+                            <i class="fas fa-globe-americas"></i>
+                        </div>
+                    </div>
+                    <div class="mission-text">
+                        <h2>Our Mission</h2>
+                        <p>Our mission is to democratize access to global currency information. We believe that understanding world currencies should be simple and accessible to everyone, regardless of their financial background or expertise.</p>
+                        <p>We are committed to providing the most accurate and comprehensive currency database available online, with intuitive tools that make it easy to find the information you need.</p>
+                        <p>Whether you're a traveler planning your next trip, a business operating internationally, or a student learning about global economics, our database is designed to meet your needs with reliable, up-to-date information.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>World Currencies</h3>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-page="about">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Currency Tools</h3>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-page="currencies">Currency Database</a></li>
+                        <li><a href="#">Exchange Rates</a></li>
+                        <li><a href="#">Currency Codes</a></li>
+                        <li><a href="#">Historical Data</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-page="countries">Country Profiles</a></li>
+                        <li><a href="#">Currency Symbols</a></li>
+                        <li><a href="#">Central Banks</a></li>
+                        <li><a href="#">Economic Indicators</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect With Us</h3>
+                    <ul>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 World Currencies Database. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Extended currency data with 60+ currencies
+        const currencies = [
+            // Page 1 (Major Currencies)
+            { country: "United States", currency: "US Dollar", code: "USD", symbol: "$", rate: 1.00, flag: "us" },
+            { country: "European Union", currency: "Euro", code: "EUR", symbol: "€", rate: 0.92, flag: "eu" },
+            { country: "United Kingdom", currency: "British Pound", code: "GBP", symbol: "£", rate: 0.79, flag: "gb" },
+            { country: "Japan", currency: "Yen", code: "JPY", symbol: "¥", rate: 149.32, flag: "jp" },
+            { country: "Canada", currency: "Canadian Dollar", code: "CAD", symbol: "C$", rate: 1.36, flag: "ca" },
+            { country: "Australia", currency: "Australian Dollar", code: "AUD", symbol: "A$", rate: 1.54, flag: "au" },
+            { country: "Switzerland", currency: "Swiss Franc", code: "CHF", symbol: "CHF", rate: 0.88, flag: "ch" },
+            { country: "China", currency: "Yuan Renminbi", code: "CNY", symbol: "¥", rate: 7.18, flag: "cn" },
+            { country: "India", currency: "Indian Rupee", code: "INR", symbol: "₹", rate: 83.12, flag: "in" },
+            { country: "Brazil", currency: "Brazilian Real", code: "BRL", symbol: "R$", rate: 4.92, flag: "br" },
+            { country: "Mexico", currency: "Mexican Peso", code: "MXN", symbol: "$", rate: 17.25, flag: "mx" },
+            { country: "South Korea", currency: "Won", code: "KRW", symbol: "₩", rate: 1312.45, flag: "kr" },
+            { country: "Russia", currency: "Russian Ruble", code: "RUB", symbol: "₽", rate: 92.45, flag: "ru" },
+            { country: "South Africa", currency: "Rand", code: "ZAR", symbol: "R", rate: 18.72, flag: "za" },
+            { country: "Turkey", currency: "Turkish Lira", code: "TRY", symbol: "₺", rate: 28.65, flag: "tr" },
+            { country: "Saudi Arabia", currency: "Saudi Riyal", code: "SAR", symbol: "﷼", rate: 3.75, flag: "sa" },
+            { country: "United Arab Emirates", currency: "UAE Dirham", code: "AED", symbol: "د.إ", rate: 3.67, flag: "ae" },
+            { country: "Singapore", currency: "Singapore Dollar", code: "SGD", symbol: "S$", rate: 1.35, flag: "sg" },
+            { country: "Hong Kong", currency: "Hong Kong Dollar", code: "HKD", symbol: "HK$", rate: 7.82, flag: "hk" },
+            { country: "New Zealand", currency: "New Zealand Dollar", code: "NZD", symbol: "NZ$", rate: 1.66, flag: "nz" },
+            
+            // Page 2 (European Currencies)
+            { country: "Sweden", currency: "Swedish Krona", code: "SEK", symbol: "kr", rate: 10.68, flag: "se" },
+            { country: "Norway", currency: "Norwegian Krone", code: "NOK", symbol: "kr", rate: 10.82, flag: "no" },
+            { country: "Denmark", currency: "Danish Krone", code: "DKK", symbol: "kr", rate: 6.88, flag: "dk" },
+            { country: "Poland", currency: "Zloty", code: "PLN", symbol: "zł", rate: 4.12, flag: "pl" },
+            { country: "Hungary", currency: "Forint", code: "HUF", symbol: "Ft", rate: 358.42, flag: "hu" },
+            { country: "Czech Republic", currency: "Czech Koruna", code: "CZK", symbol: "Kč", rate: 22.45, flag: "cz" },
+            { country: "Romania", currency: "Romanian Leu", code: "RON", symbol: "lei", rate: 4.55, flag: "ro" },
+            { country: "Bulgaria", currency: "Bulgarian Lev", code: "BGN", symbol: "лв", rate: 1.79, flag: "bg" },
+            { country: "Croatia", currency: "Croatian Kuna", code: "HRK", symbol: "kn", rate: 6.89, flag: "hr" },
+            { country: "Serbia", currency: "Serbian Dinar", code: "RSD", symbol: "дин", rate: 106.75, flag: "rs" },
+            { country: "Ukraine", currency: "Ukrainian Hryvnia", code: "UAH", symbol: "₴", rate: 36.57, flag: "ua" },
+            { country: "Belarus", currency: "Belarusian Ruble", code: "BYN", symbol: "Br", rate: 2.52, flag: "by" },
+            { country: "Iceland", currency: "Icelandic Króna", code: "ISK", symbol: "kr", rate: 135.60, flag: "is" },
+            { country: "Albania", currency: "Albanian Lek", code: "ALL", symbol: "L", rate: 95.80, flag: "al" },
+            { country: "Bosnia and Herzegovina", currency: "Convertible Mark", code: "BAM", symbol: "KM", rate: 1.79, flag: "ba" },
+            { country: "North Macedonia", currency: "Macedonian Denar", code: "MKD", symbol: "ден", rate: 56.85, flag: "mk" },
+            { country: "Montenegro", currency: "Euro", code: "EUR", symbol: "€", rate: 0.92, flag: "me" },
+            { country: "Kosovo", currency: "Euro", code: "EUR", symbol: "€", rate: 0.92, flag: "xk" },
+            { country: "Moldova", currency: "Moldovan Leu", code: "MDL", symbol: "L", rate: 17.95, flag: "md" },
+            { country: "Georgia", currency: "Georgian Lari", code: "GEL", symbol: "₾", rate: 2.65, flag: "ge" },
+            
+            // Page 3 (Asian, African & Other Currencies)
+            { country: "Thailand", currency: "Baht", code: "THB", symbol: "฿", rate: 35.68, flag: "th" },
+            { country: "Malaysia", currency: "Malaysian Ringgit", code: "MYR", symbol: "RM", rate: 4.67, flag: "my" },
+            { country: "Indonesia", currency: "Rupiah", code: "IDR", symbol: "Rp", rate: 15542.50, flag: "id" },
+            { country: "Philippines", currency: "Philippine Peso", code: "PHP", symbol: "₱", rate: 56.23, flag: "ph" },
+            { country: "Vietnam", currency: "Dong", code: "VND", symbol: "₫", rate: 24350.00, flag: "vn" },
+            { country: "Pakistan", currency: "Pakistan Rupee", code: "PKR", symbol: "₨", rate: 280.50, flag: "pk" },
+            { country: "Bangladesh", currency: "Taka", code: "BDT", symbol: "৳", rate: 109.75, flag: "bd" },
+            { country: "Sri Lanka", currency: "Sri Lankan Rupee", code: "LKR", symbol: "₨", rate: 322.50, flag: "lk" },
+            { country: "Nepal", currency: "Nepalese Rupee", code: "NPR", symbol: "₨", rate: 132.45, flag: "np" },
+            { country: "Myanmar", currency: "Kyat", code: "MMK", symbol: "K", rate: 2100.75, flag: "mm" },
+            { country: "Cambodia", currency: "Riel", code: "KHR", symbol: "៛", rate: 4105.00, flag: "kh" },
+            { country: "Laos", currency: "Lao Kip", code: "LAK", symbol: "₭", rate: 20650.00, flag: "la" },
+            { country: "Mongolia", currency: "Mongolian Tögrög", code: "MNT", symbol: "₮", rate: 3430.25, flag: "mn" },
+            { country: "Egypt", currency: "Egyptian Pound", code: "EGP", symbol: "E£", rate: 30.90, flag: "eg" },
+            { country: "Nigeria", currency: "Naira", code: "NGN", symbol: "₦", rate: 770.50, flag: "ng" },
+            { country: "Kenya", currency: "Kenyan Shilling", code: "KES", symbol: "KSh", rate: 147.25, flag: "ke" },
+            { country: "Ethiopia", currency: "Ethiopian Birr", code: "ETB", symbol: "Br", rate: 56.35, flag: "et" },
+            { country: "Ghana", currency: "Ghanaian Cedi", code: "GHS", symbol: "₵", rate: 11.85, flag: "gh" },
+            { country: "Tanzania", currency: "Tanzanian Shilling", code: "TZS", symbol: "TSh", rate: 2500.75, flag: "tz" },
+            { country: "Uganda", currency: "Ugandan Shilling", code: "UGX", symbol: "USh", rate: 3750.50, flag: "ug" }
+        ];
+
+        // Sample country data (extended for pagination)
+        const countries = [
+            { name: "United States", capital: "Washington, D.C.", population: "331 million", area: "9.8M km²", currency: "US Dollar", code: "USD", flag: "us" },
+            { name: "Canada", capital: "Ottawa", population: "38 million", area: "9.98M km²", currency: "Canadian Dollar", code: "CAD", flag: "ca" },
+            { name: "United Kingdom", capital: "London", population: "67 million", area: "242,495 km²", currency: "British Pound", code: "GBP", flag: "gb" },
+            { name: "Germany", capital: "Berlin", population: "83 million", area: "357,022 km²", currency: "Euro", code: "EUR", flag: "de" },
+            { name: "France", capital: "Paris", population: "68 million", area: "643,801 km²", currency: "Euro", code: "EUR", flag: "fr" },
+            { name: "Italy", capital: "Rome", population: "60 million", area: "301,340 km²", currency: "Euro", code: "EUR", flag: "it" },
+            { name: "Japan", capital: "Tokyo", population: "126 million", area: "377,975 km²", currency: "Yen", code: "JPY", flag: "jp" },
+            { name: "Australia", capital: "Canberra", population: "26 million", area: "7.69M km²", currency: "Australian Dollar", code: "AUD", flag: "au" },
+            { name: "Brazil", capital: "Brasília", population: "213 million", area: "8.51M km²", currency: "Brazilian Real", code: "BRL", flag: "br" },
+            { name: "India", capital: "New Delhi", population: "1.38 billion", area: "3.29M km²", currency: "Indian Rupee", code: "INR", flag: "in" },
+            { name: "China", capital: "Beijing", population: "1.4 billion", area: "9.6M km²", currency: "Yuan Renminbi", code: "CNY", flag: "cn" },
+            { name: "Russia", capital: "Moscow", population: "144 million", area: "17.1M km²", currency: "Russian Ruble", code: "RUB", flag: "ru" },
+            { name: "Mexico", capital: "Mexico City", population: "126 million", area: "1.96M km²", currency: "Mexican Peso", code: "MXN", flag: "mx" },
+            { name: "South Africa", capital: "Pretoria", population: "60 million", area: "1.22M km²", currency: "Rand", code: "ZAR", flag: "za" },
+            { name: "Egypt", capital: "Cairo", population: "104 million", area: "1.01M km²", currency: "Egyptian Pound", code: "EGP", flag: "eg" },
+            { name: "Argentina", capital: "Buenos Aires", population: "45 million", area: "2.78M km²", currency: "Argentine Peso", code: "ARS", flag: "ar" },
+            { name: "Spain", capital: "Madrid", population: "47 million", area: "505,990 km²", currency: "Euro", code: "EUR", flag: "es" },
+            { name: "Netherlands", capital: "Amsterdam", population: "17 million", area: "41,543 km²", currency: "Euro", code: "EUR", flag: "nl" },
+            { name: "Belgium", capital: "Brussels", population: "11 million", area: "30,528 km²", currency: "Euro", code: "EUR", flag: "be" },
+            { name: "Switzerland", capital: "Bern", population: "8.7 million", area: "41,277 km²", currency: "Swiss Franc", code: "CHF", flag: "ch" },
+            { name: "Austria", capital: "Vienna", population: "9 million", area: "83,879 km²", currency: "Euro", code: "EUR", flag: "at" },
+            { name: "Portugal", capital: "Lisbon", population: "10 million", area: "92,212 km²", currency: "Euro", code: "EUR", flag: "pt" },
+            { name: "Greece", capital: "Athens", population: "10 million", area: "131,957 km²", currency: "Euro", code: "EUR", flag: "gr" },
+            { name: "Ireland", capital: "Dublin", population: "5 million", area: "70,273 km²", currency: "Euro", code: "EUR", flag: "ie" },
+            { name: "Finland", capital: "Helsinki", population: "5.5 million", area: "338,424 km²", currency: "Euro", code: "EUR", flag: "fi" },
+            { name: "Sweden", capital: "Stockholm", population: "10 million", area: "450,295 km²", currency: "Swedish Krona", code: "SEK", flag: "se" },
+            { name: "Norway", capital: "Oslo", population: "5.4 million", area: "385,207 km²", currency: "Norwegian Krone", code: "NOK", flag: "no" },
+            { name: "Denmark", capital: "Copenhagen", population: "5.8 million", area: "42,933 km²", currency: "Danish Krone", code: "DKK", flag: "dk" },
+            { name: "Poland", capital: "Warsaw", population: "38 million", area: "312,696 km²", currency: "Zloty", code: "PLN", flag: "pl" },
+            { name: "Czech Republic", capital: "Prague", population: "10.7 million", area: "78,867 km²", currency: "Czech Koruna", code: "CZK", flag: "cz" },
+            { name: "Hungary", capital: "Budapest", population: "9.7 million", area: "93,028 km²", currency: "Forint", code: "HUF", flag: "hu" },
+            { name: "Romania", capital: "Bucharest", population: "19 million", area: "238,397 km²", currency: "Romanian Leu", code: "RON", flag: "ro" }
+        ];
+
+        // Pagination variables
+        let currentCurrenciesPage = 1;
+        let currentCountriesPage = 1;
+        const currenciesPerPage = 20;
+        const countriesPerPage = 16;
+
+        // Page navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const pageId = this.getAttribute('data-page') + '-page';
+                
+                // Update active nav link
+                document.querySelectorAll('.nav-link').forEach(nav => nav.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show selected page
+                document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+                document.getElementById(pageId).classList.add('active');
+                
+                // If currencies page, populate the table
+                if (pageId === 'currencies-page') {
+                    currentCurrenciesPage = 1;
+                    populateCurrenciesTable();
+                }
+                
+                // If countries page, populate the grid
+                if (pageId === 'countries-page') {
+                    currentCountriesPage = 1;
+                    populateCountriesGrid();
+                }
+            });
+        });
+
+        // Populate currencies table with pagination
+        function populateCurrenciesTable() {
+            const tableBody = document.getElementById('currencies-table-body');
+            tableBody.innerHTML = '';
+            
+            // Calculate start and end indices for current page
+            const startIndex = (currentCurrenciesPage - 1) * currenciesPerPage;
+            const endIndex = startIndex + currenciesPerPage;
+            const paginatedCurrencies = currencies.slice(startIndex, endIndex);
+            
+            // Update pagination buttons
+            updateCurrenciesPaginationButtons();
+            
+            // Populate table with currencies for current page
+            paginatedCurrencies.forEach(currency => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>
+                        <img src="https://flagcdn.com/w40/${currency.flag}.png" class="country-flag" alt="${currency.country} flag">
+                        ${currency.country}
+                    </td>
+                    <td>${currency.currency}</td>
+                    <td>${currency.code}</td>
+                    <td>${currency.symbol}</td>
+                    <td>${currency.rate}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Update currencies pagination buttons state
+        function updateCurrenciesPaginationButtons() {
+            const totalPages = Math.ceil(currencies.length / currenciesPerPage);
+            const pageButtons = document.querySelectorAll('#currencies-pagination .page-btn');
+            
+            // Update active state
+            pageButtons.forEach(btn => {
+                if (parseInt(btn.getAttribute('data-page')) === currentCurrenciesPage) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            
+            // Update previous/next button states
+            document.getElementById('prev-page-currencies').disabled = currentCurrenciesPage === 1;
+            document.getElementById('next-page-currencies').disabled = currentCurrenciesPage === totalPages;
+        }
+
+        // Currencies pagination event listeners
+        document.getElementById('prev-page-currencies').addEventListener('click', function() {
+            if (currentCurrenciesPage > 1) {
+                currentCurrenciesPage--;
+                populateCurrenciesTable();
+            }
+        });
+
+        document.getElementById('next-page-currencies').addEventListener('click', function() {
+            const totalPages = Math.ceil(currencies.length / currenciesPerPage);
+            if (currentCurrenciesPage < totalPages) {
+                currentCurrenciesPage++;
+                populateCurrenciesTable();
+            }
+        });
+
+        // Currencies page number button event listeners
+        document.querySelectorAll('#currencies-pagination .page-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                currentCurrenciesPage = parseInt(this.getAttribute('data-page'));
+                populateCurrenciesTable();
+            });
+        });
+
+        // Populate countries grid with pagination
+        function populateCountriesGrid() {
+            const countriesGrid = document.getElementById('countries-grid');
+            countriesGrid.innerHTML = '';
+            
+            // Calculate start and end indices for current page
+            const startIndex = (currentCountriesPage - 1) * countriesPerPage;
+            const endIndex = startIndex + countriesPerPage;
+            const paginatedCountries = countries.slice(startIndex, endIndex);
+            
+            // Update pagination buttons
+            updateCountriesPaginationButtons();
+            
+            // Populate grid with countries for current page
+            paginatedCountries.forEach(country => {
+                const card = document.createElement('div');
+                card.className = 'country-card';
+                card.innerHTML = `
+                    <div class="country-flag-large" style="background-image: url('https://flagcdn.com/w320/${country.flag}.png')"></div>
+                    <div class="country-info">
+                        <h3 class="country-name">${country.name}</h3>
+                        <div class="country-details">
+                            <div class="country-detail">
+                                <span class="detail-label">Capital:</span>
+                                <span class="detail-value">${country.capital}</span>
+                            </div>
+                            <div class="country-detail">
+                                <span class="detail-label">Population:</span>
+                                <span class="detail-value">${country.population}</span>
+                            </div>
+                            <div class="country-detail">
+                                <span class="detail-label">Area:</span>
+                                <span class="detail-value">${country.area}</span>
+                            </div>
+                            <div class="country-detail">
+                                <span class="detail-label">Currency:</span>
+                                <span class="detail-value">${country.currency} (${country.code})</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                countriesGrid.appendChild(card);
+            });
+        }
+
+        // Update countries pagination buttons state
+        function updateCountriesPaginationButtons() {
+            const totalPages = Math.ceil(countries.length / countriesPerPage);
+            const pageButtons = document.querySelectorAll('#countries-pagination .page-btn');
+            
+            // Update active state
+            pageButtons.forEach(btn => {
+                if (parseInt(btn.getAttribute('data-page')) === currentCountriesPage) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            
+            // Update previous/next button states
+            document.getElementById('prev-page-countries').disabled = currentCountriesPage === 1;
+            document.getElementById('next-page-countries').disabled = currentCountriesPage === totalPages;
+        }
+
+        // Countries pagination event listeners
+        document.getElementById('prev-page-countries').addEventListener('click', function() {
+            if (currentCountriesPage > 1) {
+                currentCountriesPage--;
+                populateCountriesGrid();
+            }
+        });
+
+        document.getElementById('next-page-countries').addEventListener('click', function() {
+            const totalPages = Math.ceil(countries.length / countriesPerPage);
+            if (currentCountriesPage < totalPages) {
+                currentCountriesPage++;
+                populateCountriesGrid();
+            }
+        });
+
+        // Countries page number button event listeners
+        document.querySelectorAll('#countries-pagination .page-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                currentCountriesPage = parseInt(this.getAttribute('data-page'));
+                populateCountriesGrid();
+            });
+        });
+
+        // Search functionality
+        document.querySelectorAll('.search-box button').forEach(button => {
+            button.addEventListener('click', function() {
+                const searchInput = this.parentElement.querySelector('input');
+                const searchTerm = searchInput.value;
+                if (searchTerm.trim() !== '') {
+                    alert(`Searching for: ${searchTerm}`);
+                    // In a real application, this would trigger a search function
+                }
+            });
+        });
+
+        // Add interactivity to currency cards
+        document.querySelectorAll('.currency-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const currencyName = this.querySelector('.currency-name').textContent;
+                alert(`Showing details for ${currencyName}`);
+                // In a real application, this would navigate to a detail page
+            });
+        });
+
+        // Add interactivity to country cards
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.country-card')) {
+                const countryName = e.target.closest('.country-card').querySelector('.country-name').textContent;
+                alert(`Showing details for ${countryName}`);
+                // In a real application, this would navigate to a country detail page
+            }
+        });
+
+        // Initialize the currencies table if we're on the currencies page
+        if (window.location.hash === '#currencies') {
+            document.querySelector('.nav-link[data-page="currencies"]').click();
+        }
+        
+        // Initialize the countries grid if we're on the countries page
+        if (window.location.hash === '#countries') {
+            document.querySelector('.nav-link[data-page="countries"]').click();
+        }
+        
+        // Initialize the about page if we're on the about page
+        if (window.location.hash === '#about') {
+            document.querySelector('.nav-link[data-page="about"]').click();
+        }
+    </script>
+</body>
+</html>
